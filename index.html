@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="From freezer to fire. Explore the SMAT Chicken concept storefront and its frozen, kebab, ready-to-cook and Alfaham range.">
+  <meta property="og:title" content="SMAT Chicken — From Freezer to Fire">
+  <meta property="og:description" content="Charcoal. Spice. Fire. Discover the SMAT Chicken digital flagship concept.">
+  <meta property="og:type" content="website">
+  <title>SMAT Chicken — From Freezer to Fire</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/src/commerce-extras.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="wordmark" href="/" aria-label="SMAT Chicken home">
+      <span class="wordmark-main">SMAT</span>
+      <span class="wordmark-sub">CHICKEN</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#origin">Experience</a>
+      <a href="#shop">Shop</a>
+      <a href="#shop" data-category-link="Frozen">Frozen</a>
+      <a href="#shop" data-category-link="Kebabs">Kebabs</a>
+      <a href="#alfaham">Alfaham</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button search-trigger" type="button" aria-label="Search products" title="Search products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+      </button>
+      <button class="icon-button account-trigger" type="button" aria-label="Open account and order history" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.3 20c.7-3.2 3-5 6.7-5s6 1.8 6.7 5"></path></svg>
+      </button>
+      <button class="cart-trigger" type="button" aria-label="Open cart, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h2l2.2 10.2h10.7l2-7.1H7"></path><circle cx="9.5" cy="19" r="1.1"></circle><circle cx="17.3" cy="19" r="1.1"></circle></svg>
+        <span class="cart-word">Bag</span><span class="cart-count" aria-live="polite">0</span>
+      </button>
+      <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="#origin">Experience <span>01 — 08</span></a>
+    <a href="#shop">Shop all <span>Browse range</span></a>
+    <a href="#shop" data-category-link="Frozen">Frozen chicken <span>Cold to cook</span></a>
+    <a href="#shop" data-category-link="Kebabs">Kebabs <span>Ready to cook</span></a>
+    <a href="#alfaham">Alfaham <span>Over charcoal</span></a>
+    <a href="#about">About SMAT <span>Our point of view</span></a>
+    <a href="/account" data-route="/account">Orders & account <span>Guest demo</span></a>
+    <div class="mobile-menu-note">Demo storefront · INR prices are illustrative</div>
+  </nav>
+
+  <aside class="journey-rail" aria-label="Experience progress">
+    <div class="journey-rail-top"><span>JOURNEY</span><strong><b id="journey-current">01</b><i>/</i>08</strong></div>
+    <div class="journey-track"><span class="journey-fill" id="journey-fill"></span></div>
+    <div class="journey-steps">
+      <a href="#origin" aria-label="Chapter 1: The frozen origin" data-step="01"><i></i></a>
+      <a href="#ice-break" aria-label="Chapter 2: The great ice break" data-step="02"><i></i></a>
+      <a href="#marinate" aria-label="Chapter 3: The marination lab" data-step="03"><i></i></a>
+      <a href="#fire" aria-label="Chapter 4: The fire awakens" data-step="04"><i></i></a>
+      <a href="#alfaham" aria-label="Chapter 5: The Alfaham reveal" data-step="05"><i></i></a>
+      <a href="#shop" aria-label="Chapter 6: Customer favourites" data-step="06"><i></i></a>
+      <a href="#showdown" aria-label="Chapter 7: The Alfaham showdown" data-step="07"><i></i></a>
+      <a href="#finale" aria-label="Chapter 8: The golden reveal" data-step="08"><i></i></a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="chapter hero" id="origin" data-chapter="01" data-scene="frozen" aria-labelledby="hero-title">
+      <div class="hero-grid page-gutter">
+        <div class="hero-copy">
+          <div class="eyebrow reveal"><span class="eyebrow-line"></span> THE SMAT CHICKEN EXPERIENCE <span class="eyebrow-index">01 / 08</span></div>
+          <h1 class="display display-hero reveal" id="hero-title">FROM FREEZER<br><em>TO FIRE.</em></h1>
+          <p class="hero-deck reveal">Great flavour begins<br class="desktop-break"> long before the first bite.</p>
+          <div class="hero-actions reveal">
+            <a class="button button-primary" href="#shop">Explore SMAT <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#ice-break"><span class="scroll-dot" aria-hidden="true"></span> Scroll to discover</a>
+          </div>
+          <div class="hero-foot reveal"><span>CHARCOAL. SPICE. FIRE.</span><span>A story told in eight chapters</span></div>
+        </div>
+
+        <div class="hero-art" aria-label="Concept packaging visual for the frozen range">
+          <div class="cold-beam" aria-hidden="true"></div>
+          <div class="ice-orbit orbit-one" aria-hidden="true"></div>
+          <div class="ice-orbit orbit-two" aria-hidden="true"></div>
+          <div class="ice-spark spark-one" aria-hidden="true"></div><div class="ice-spark spark-two" aria-hidden="true"></div><div class="ice-spark spark-three" aria-hidden="true"></div>
+          <div class="pack-shadow" aria-hidden="true"></div>
+          <div class="hero-pack" data-scroll-art="pack" data-pointer-art>
+            <div class="pack-side"><span>SMAT<br>CHICKEN</span><i>FROZEN RANGE</i></div>
+            <div class="pack-front">
+              <div class="pack-topline"><span>SMAT</span><span>CHICKEN</span></div>
+              <div class="pack-photo"><img src="/assets/smat-frozen.jpg" alt="Concept photograph of chicken portions on a chilled steel tray"></div>
+              <div class="pack-lockup"><strong>FROZEN<br>RANGE</strong><span>PRODUCT VISUAL<br>PLACEHOLDER</span></div>
+              <div class="pack-bottomline"><span>FROM FREEZER<br>TO FIRE.</span><span class="pack-stamp">SMAT<br>CHICKEN</span></div>
+            </div>
+            <div class="pack-seal" aria-hidden="true"></div>
+          </div>
+          <div class="art-caption"><span>01 — THE FROZEN ORIGIN</span><span>CONCEPT PACKAGING</span></div>
+          <div class="hero-art-side-note" aria-hidden="true">COLD<br>HOLDS<br>POTENTIAL</div>
+        </div>
+      </div>
+      <div class="hero-bottom-bar"><span>SCROLL TO BEGIN</span><span class="bar-line"></span><span>01 — 08</span></div>
+    </section>
+
+    <section class="chapter ice-break" id="ice-break" data-chapter="02" data-scene="crack" aria-labelledby="ice-title">
+      <div class="chapter-inner page-gutter split-layout">
+        <div class="chapter-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> 02 / THE GREAT ICE BREAK</div>
+          <h2 class="display chapter-title" id="ice-title">BREAK<br>THE <em>COLD.</em><br><span class="silver-text">REVEAL</span><br>THE FLAVOUR.</h2>
+          <p class="chapter-deck">The first crack is a promise: something unforgettable is on the other side.</p>
+          <a class="text-link light-link" href="#marinate">Keep going <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="fracture-stage" aria-hidden="true" data-scroll-art="fracture">
+          <div class="ice-halo"></div>
+          <div class="fracture-core">
+            <div class="fracture-glass"></div>
+            <div class="fracture-label"><span>SMAT</span><i>CHICKEN</i><small>BREAK THE COLD</small></div>
+            <svg class="crack-map" viewBox="0 0 500 620" preserveAspectRatio="none">
+              <path d="M252 0 239 92 267 126 220 177 251 218 203 266 245 306 216 372 260 408 226 477 251 520 230 620M252 218 330 188 362 138 410 172 500 134M245 306 158 292 127 250 76 279 0 248M216 372 151 418 111 473 54 452 0 496M260 408 327 434 371 482 435 470 500 510M267 126 293 81 329 49 335 0M239 92 191 55 169 0" />
+            </svg>
+          </div>
+          <div class="ice-shard shard-a" data-x="-190" data-y="-148">◢</div>
+          <div class="ice-shard shard-b" data-x="180" data-y="-160">◥</div>
+          <div class="ice-shard shard-c" data-x="-230" data-y="12">◣</div>
+          <div class="ice-shard shard-d" data-x="245" data-y="30">◤</div>
+          <div class="ice-shard shard-e" data-x="-170" data-y="178">◤</div>
+          <div class="ice-shard shard-f" data-x="178" data-y="190">◢</div>
+          <div class="ice-shard shard-g" data-x="8" data-y="-222">△</div>
+          <div class="ice-shard shard-h" data-x="25" data-y="242">▽</div>
+          <div class="fracture-number">CRACK<br><strong>01</strong></div>
+          <div class="fracture-caption">A LITTLE PRESSURE<br>CHANGES EVERYTHING.</div>
+        </div>
+      </div>
+      <div class="chapter-edge"><span>ICE → WATER → SPICE</span><span>SCROLL TO BREAK THROUGH</span></div>
+    </section>
+
+    <section class="chapter marination" id="marinate" data-chapter="03" data-scene="spice" aria-labelledby="marinate-title">
+      <div class="lab-gridline" aria-hidden="true"></div>
+      <div class="chapter-inner page-gutter lab-layout">
+        <div class="lab-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> 03 / THE MARINATION LAB</div>
+          <h2 class="display chapter-title" id="marinate-title">FLAVOUR<br>STARTS <em>HERE.</em></h2>
+          <p class="chapter-deck">A little theatre in the making. A lot of anticipation at the table.</p>
+          <div class="lab-note"><span class="note-mark">✳</span><div><strong>THE PREP STAGE</strong><p>Spice. Marinade. Time. Product-specific ingredients and preparation details are intentionally left for verified brand information.</p></div></div>
+          <a class="text-link light-link" href="#fire">Into the heat <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="lab-scene" aria-label="Abstract culinary preparation scene">
+          <div class="steel-disc disc-back"></div><div class="steel-disc disc-front"></div>
+          <div class="lab-ring ring-a"></div><div class="lab-ring ring-b"></div>
+          <div class="lab-center"><span class="lab-center-label">THE<br>MAKING</span><div class="lab-drop"></div></div>
+          <div class="ingredient ingredient-one"><b>✳</b><span>SPICE</span></div>
+          <div class="ingredient ingredient-two"><b>◌</b><span>MARINADE</span></div>
+          <div class="ingredient ingredient-three"><b>✦</b><span>AROMA</span></div>
+          <div class="ingredient ingredient-four"><b>◍</b><span>HERBS</span></div>
+          <div class="lab-splash splash-left"></div><div class="lab-splash splash-right"></div>
+          <div class="lab-microcopy">FLAVOUR IN MOTION <span>—</span> 03</div>
+        </div>
+      </div>
+      <div class="chapter-edge"><span>PREPARED WITH INTENTION</span><span>VISUAL STORYTELLING · NOT A PRODUCT CLAIM</span></div>
+    </section>
+
+    <section class="chapter fire-awakens" id="fire" data-chapter="04" data-scene="fire" aria-labelledby="fire-title">
+      <div class="fire-vignette" aria-hidden="true"></div>
+      <div class="fire-copy page-gutter reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> 04 / THE FIRE AWAKENS</div>
+        <p class="fire-kicker">COLD WAS ONLY THE BEGINNING.</p>
+        <h2 class="display fire-title" id="fire-title">NOW, MEET<br><em>THE FIRE.</em></h2>
+        <p class="fire-signature">CHARCOAL. <span>SPICE.</span> FIRE.</p>
+        <a class="button button-outline" href="#alfaham">See the reveal <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="grill-world" aria-hidden="true" data-scroll-art="grill">
+        <div class="smoke smoke-one"></div><div class="smoke smoke-two"></div>
+        <div class="grill-glow"></div>
+        <div class="grill-drum"><div class="grill-bars"></div><div class="charcoal-points"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="flame flame-one"></div><div class="flame flame-two"></div><div class="flame flame-three"></div>
+        <div class="fire-label"><span>01</span><span>HEAT RISES</span></div>
+      </div>
+      <div class="chapter-edge"><span>CHARCOAL / SPICE / FIRE</span><span>04 — 08</span></div>
+    </section>
+
+    <section class="chapter alfaham-reveal" id="alfaham" data-chapter="05" data-scene="grill" aria-labelledby="alfaham-title">
+      <div class="chapter-inner page-gutter alfaham-layout">
+        <div class="alfaham-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> 05 / THE SIGNATURE REVEAL</div>
+          <div class="pause-mark"><span></span><span></span><span></span></div>
+          <h2 class="display chapter-title" id="alfaham-title">MEET THE<br>SMAT <em>ALFAHAM.</em></h2>
+          <p class="chapter-deck">Big on presence. Made for your next craving.</p>
+          <div class="dish-meta"><span>CHARCOAL KISSED</span><i></i><span>MADE FOR THE MOMENT</span></div>
+          <button class="button button-primary order-alfaham" type="button" data-product="full-alfaham">Order Alfaham <span aria-hidden="true">↗</span></button>
+        </div>
+        <figure class="alfaham-plate reveal" data-pointer-art>
+          <div class="plate-aura"></div>
+          <img src="/assets/smat-alfaham.jpg" alt="Concept food photograph of golden-charred chicken Alfaham on a dark ceramic platter" loading="lazy">
+          <figcaption><span>THE SIGNATURE</span><span>CONCEPT FOOD PHOTOGRAPHY</span></figcaption>
+          <div class="macro-caption"><span>CHAR</span><i></i><span>GLOSS</span><i></i><span>SMOKE</span></div>
+        </figure>
+        <div class="alfaham-vertical" aria-hidden="true">A LITTLE FIRE. A LOT OF FLAVOUR.</div>
+      </div>
+      <div class="chapter-edge"><span>TAKE A MOMENT.</span><span>THE FIRST BIG PAYOFF</span></div>
+    </section>
+
+    <section class="chapter shop-chapter" id="shop" data-chapter="06" data-scene="discover" aria-labelledby="shop-title">
+      <div class="shop-head page-gutter">
+        <div class="shop-intro reveal">
+          <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> 06 / CUSTOMER FAVOURITES</div>
+          <h2 class="display shop-title" id="shop-title">FIND YOUR<br><em>SMAT MOMENT.</em></h2>
+          <p>Good things for the freezer, the grill and the table.</p>
+        </div>
+        <div class="shop-side-note reveal"><span class="round-seal">SMAT<br>RANGE</span><p>Four ways to<br>follow the flavour.</p></div>
+      </div>
+
+      <div class="catalogue page-gutter">
+        <div class="catalogue-topline">
+          <div class="catalogue-intro"><span class="tiny-label">THE RANGE</span><span class="result-count" id="result-count">17 products</span></div>
+          <div class="catalogue-tools">
+            <label class="search-field"><span class="sr-only">Search the catalogue</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg><input type="search" id="product-search" placeholder="Find your favourite" autocomplete="off"></label>
+            <label class="sort-field"><span class="sr-only">Sort products</span><select id="product-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+          </div>
+        </div>
+        <div class="collection-row" role="group" aria-label="Filter by collection" id="collection-filters">
+          <button class="collection-chip is-active" type="button" data-filter="All" aria-pressed="true">All products <span>↗</span></button>
+          <button class="collection-chip" type="button" data-filter="Frozen" aria-pressed="false">Frozen <span>07</span></button>
+          <button class="collection-chip" type="button" data-filter="Kebabs" aria-pressed="false">Kebabs <span>05</span></button>
+          <button class="collection-chip" type="button" data-filter="Alfaham" aria-pressed="false">Alfaham <span>04</span></button>
+          <button class="collection-chip" type="button" data-filter="Ready to cook" aria-pressed="false">Ready to cook <span>01</span></button>
+          <span class="demo-tag">DEMO PRICES · ₹ INR</span>
+        </div>
+        <div class="catalogue-note"><span class="note-dot"></span> Concept photography and illustrative INR prices. Product details, pack sizes, availability and delivery terms need brand verification before launch.</div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="catalogue-bottom"><button class="text-link dark-link" id="show-all" type="button">View the full range <span aria-hidden="true">↓</span></button><span>Everyday favourites, ready when you are.</span></div>
+      </div>
+    </section>
+
+    <section class="chapter showdown" id="showdown" data-chapter="07" data-scene="showdown" aria-labelledby="showdown-title">
+      <div class="showdown-smoke" aria-hidden="true"></div>
+      <div class="showdown-grid page-gutter">
+        <div class="showdown-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-line"></span> 07 / THE ALFAHAM SHOWDOWN</div>
+          <h2 class="display showdown-title" id="showdown-title"><span>CHARCOAL.</span><span>SPICE.</span><span>FIRE.</span></h2>
+          <p>One signature. A whole lot of atmosphere.</p>
+          <button class="text-link light-link order-alfaham" type="button" data-product="full-alfaham">Make it an Alfaham night <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="showdown-art" data-scroll-art="showdown" aria-hidden="true">
+          <div class="ember-ring"></div><div class="ember-ring inner-ring"></div>
+          <div class="showdown-photo"><img src="/assets/smat-alfaham.jpg" alt="" loading="lazy"></div>
+          <div class="orbit-ember ember-1"></div><div class="orbit-ember ember-2"></div><div class="orbit-ember ember-3"></div><div class="orbit-ember ember-4"></div><div class="orbit-ember ember-5"></div><div class="orbit-ember ember-6"></div>
+          <div class="showdown-stamp">FROM<br>FREEZER<br><b>TO FIRE</b></div>
+        </div>
+      </div>
+      <div class="showdown-footer page-gutter"><span>THE HEAT. THE GLOW. THE MOMENT.</span><span>07 — 08</span></div>
+    </section>
+
+    <section class="chapter finale" id="finale" data-chapter="08" data-scene="gold" aria-labelledby="finale-title">
+      <div class="finale-halo" aria-hidden="true"></div>
+      <div class="finale-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="finale-content page-gutter reveal">
+        <div class="finale-pretitle"><span></span> 08 / THE FINAL GOLDEN REVEAL <span></span></div>
+        <div class="finale-wordmark"><span>SMAT</span><small>CHICKEN</small></div>
+        <h2 class="display finale-title" id="finale-title">HUNGRY YET?</h2>
+        <p class="finale-lead">BRING HOME THE <em>SMAT TASTE.</em></p>
+        <p class="finale-copy">Explore the range. Find your favourite.<br>Make your next meal a SMAT moment.</p>
+        <div class="finale-actions">
+          <a class="button button-gold" href="#shop">Order now <span aria-hidden="true">↗</span></a>
+          <a class="text-link light-link" href="#shop">Explore all products <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="finale-disclaimer">CONCEPT STOREFRONT · ORDERS PLACED HERE ARE LOCAL DEMO ORDERS ONLY</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-gutter" id="about">
+    <div class="footer-main">
+      <a class="wordmark footer-wordmark" href="/" aria-label="SMAT Chicken home"><span class="wordmark-main">SMAT</span><span class="wordmark-sub">CHICKEN</span></a>
+      <div class="footer-slogan">FROM FREEZER<br><em>TO FIRE.</em></div>
+      <div class="footer-about"><span class="tiny-label">A NOTE ON THIS BUILD</span><p>A cinematic storefront prototype for SMAT Chicken. Replace the text-only brand placeholder and concept photography with approved assets; add verified product data, delivery coverage, business contact details and approved privacy, shipping, cancellation and refund policies before launch.</p></div>
+      <div class="footer-links"><span class="tiny-label">EXPLORE</span><a href="#shop">Shop the range</a><a href="#marinate">Our process</a><a href="/account" data-route="/account">Orders & account</a><a href="/admin" data-route="/admin">Admin preview</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> SMAT CHICKEN · CONCEPT STOREFRONT</span><span>DEMO PRICES · ₹ INR · NO LIVE PAYMENTS</span><a href="#origin">Back to top ↑</a></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <button class="overlay-scrim" type="button" aria-label="Close dialog"></button>
+    <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

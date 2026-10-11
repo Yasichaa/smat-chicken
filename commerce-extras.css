@@ -1,0 +1,35 @@
+/* Supplementary commerce layout details. */
+.related-products { margin-top: 1.2rem; padding-top: .8rem; border-top: 1px solid rgba(244,239,229,.13); }
+.related-links { display: grid; gap: .4rem; margin-top: .6rem; }
+.related-links a { display: flex; justify-content: space-between; gap: .75rem; color: rgba(244,239,229,.67); font-size: .63rem; }
+.related-links a:hover { color: var(--gold); }
+.related-links span { color: var(--gold); }
+.account-empty { margin: .6rem 0; color: rgba(244,239,229,.47); font-size: .67rem; }
+.account-profile-line { margin: .45rem 0; color: var(--ivory); font-size: .75rem; }
+.account-profile-line span { color: rgba(244,239,229,.43); font-size: .64rem; }
+.account-address { max-width: 600px; margin: .4rem 0; color: rgba(244,239,229,.62); font-size: .68rem; line-height: 1.6; }
+.account-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(244,239,229,.12); }
+.account-controls > span { color: rgba(244,239,229,.33); font-size: .57rem; }
+.order-detail-columns { display: grid; grid-template-columns: 1.3fr .7fr; gap: 1rem; margin: 1.5rem 0; padding: 1rem 0; border-top: 1px solid rgba(244,239,229,.12); border-bottom: 1px solid rgba(244,239,229,.12); text-align: left; }
+.order-detail-columns p { margin: .45rem 0 0; color: rgba(244,239,229,.62); font-size: .65rem; line-height: 1.55; }
+.order-detail-columns .order-total-large { color: var(--gold); font-size: 1.1rem; font-weight: 800; }
+.confirmation-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.25rem; }
+.account-content .tiny-label { display: block; }
+@media (min-width: 801px) {
+  body[data-scene="discover"] .journey-rail { color: rgba(23,24,23,.56); }
+  body[data-scene="discover"] .journey-rail-top strong { color: #171817; }
+  body[data-scene="discover"] .journey-rail-top strong i { color: rgba(23,24,23,.4); }
+  body[data-scene="discover"] .journey-track { background: rgba(23,24,23,.23); }
+  body[data-scene="discover"] .journey-steps i { background: #817c73; }
+  body[data-scene="discover"] .journey-steps a.active i,
+  body[data-scene="discover"] .journey-steps a:hover i { background: #9c6c21; box-shadow: 0 0 9px rgba(156,108,33,.55); }
+  body[data-scene="discover"] .journey-fill { background: #9c6c21; }
+}
+@media (max-width: 800px) {
+  .detail-info .full-button { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -8px 20px rgba(20,22,21,.76); }
+}
+@media (max-width: 480px) {
+  .order-detail-columns { grid-template-columns: 1fr; }
+  .confirmation-actions { flex-direction: column; }
+  .display-hero { font-size: clamp(3.05rem, 14.5vw, 4.7rem); }
+}
