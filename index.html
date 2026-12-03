@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080909">
-  <meta name="description" content="Find your flavour with SMAT Chicken. Browse marinated chicken favourites, choose a pack and add it to your bag.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Browse the SMAT Chicken live catalogue, place an order, and track its progress.">
   <meta property="og:title" content="SMAT Chicken — Find Your Flavour">
-  <meta property="og:description" content="Six flavourful marinated chicken concepts, ready for your next meal.">
+  <meta property="og:description" content="Browse the live marinated chicken catalogue and track your order.">
   <meta property="og:type" content="website">
   <title>SMAT Chicken — Find Your Flavour</title>
   <script>document.documentElement.classList.add('js');</script>
@@ -27,8 +28,6 @@
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#origin">Our story</a>
       <a href="#shop">Shop flavours</a>
-      <a href="#shop" data-category-link="Classic">Classic</a>
-      <a href="#shop" data-category-link="Fiery">Fiery</a>
       <a href="#marinate">Our marinades</a>
       <a href="#about">About</a>
     </nav>
@@ -37,7 +36,7 @@
       <button class="icon-button search-trigger" type="button" aria-label="Search products" title="Search products">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
       </button>
-      <button class="icon-button account-trigger" type="button" aria-label="Open account and order history" title="Account">
+      <button class="icon-button account-trigger" type="button" aria-label="Track an order" title="Track an order">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.3 20c.7-3.2 3-5 6.7-5s6 1.8 6.7 5"></path></svg>
       </button>
       <button class="cart-trigger" type="button" aria-label="Open cart, 0 items">
@@ -53,12 +52,9 @@
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="#origin">Our story <span>01 — 08</span></a>
     <a href="#shop">Shop all flavours <span>Browse range</span></a>
-    <a href="#shop" data-category-link="Classic">Classic <span>A familiar favourite</span></a>
-    <a href="#shop" data-category-link="Smoky">Smoky <span>Made for grill nights</span></a>
-    <a href="#shop" data-category-link="Fiery">Fiery <span>Turn up the heat</span></a>
     <a href="#about">About SMAT <span>Our point of view</span></a>
-    <a href="/account" data-route="/account">Orders & account <span>Guest demo</span></a>
-    <div class="mobile-menu-note">Demo storefront · INR prices are illustrative</div>
+    <a href="/track" data-route="/track">Track an order <span>Private order link</span></a>
+    <div class="mobile-menu-note">Store-managed catalogue · no online payments</div>
   </nav>
 
   <aside class="journey-rail" aria-label="Experience progress">
@@ -215,32 +211,23 @@
         <div class="shop-intro reveal">
           <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> 06 / THE MARINATED RANGE</div>
           <h2 class="display shop-title" id="shop-title">CHOOSE YOUR<br><em>CHICKEN FLAVOUR.</em></h2>
-          <p>Six delicious directions for your next meal. Which one are you feeling?</p>
+          <p>Explore the flavours currently available from the store.</p>
         </div>
-        <div class="shop-side-note reveal"><span class="round-seal">6<br>FLAVOURS</span><p>One for every<br>kind of craving.</p></div>
+        <div class="shop-side-note reveal"><span class="round-seal"><span id="flavour-count">0</span><br>FLAVOURS</span><p>One for every<br>kind of craving.</p></div>
       </div>
 
       <div class="catalogue page-gutter">
         <div class="catalogue-topline">
-          <div class="catalogue-intro"><span class="tiny-label">PICK YOUR MARINADE</span><span class="result-count" id="result-count">6 flavours</span></div>
+          <div class="catalogue-intro"><span class="tiny-label">PICK YOUR MARINADE</span><span class="result-count" id="result-count">Loading catalogue</span></div>
           <div class="catalogue-tools">
             <label class="search-field"><span class="sr-only">Search the flavours</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg><input type="search" id="product-search" placeholder="Search flavours" autocomplete="off"></label>
             <label class="sort-field"><span class="sr-only">Sort products</span><select id="product-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
           </div>
         </div>
-        <div class="collection-row" role="group" aria-label="Filter by flavour" id="collection-filters">
-          <button class="collection-chip is-active" type="button" data-filter="All" aria-pressed="true">All flavours <span>06</span></button>
-          <button class="collection-chip" type="button" data-filter="Classic" aria-pressed="false">Classic</button>
-          <button class="collection-chip" type="button" data-filter="Smoky" aria-pressed="false">Smoky</button>
-          <button class="collection-chip" type="button" data-filter="Fiery" aria-pressed="false">Fiery</button>
-          <button class="collection-chip" type="button" data-filter="Creamy" aria-pressed="false">Creamy</button>
-          <button class="collection-chip" type="button" data-filter="Bright" aria-pressed="false">Bright</button>
-          <button class="collection-chip" type="button" data-filter="Peppery" aria-pressed="false">Peppery</button>
-          <span class="demo-tag">DEMO PRICES · ₹ INR</span>
-        </div>
-        <div class="catalogue-note"><span class="note-dot"></span> Flavours, photography, pack sizes and INR prices are illustrative concepts and need brand verification before launch.</div>
+        <div class="collection-row" role="group" aria-label="Filter by flavour" id="collection-filters"></div>
+        <div class="catalogue-note"><span class="note-dot"></span> Only products published by the store appear here. Ingredient, allergen, storage and cooking information is managed by the business.</div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
-        <div class="catalogue-bottom"><button class="text-link dark-link" id="show-all" type="button">View all flavours <span aria-hidden="true">↓</span></button><span>Pick a pack, add it to your bag.</span></div>
+        <div class="catalogue-bottom"><button class="text-link dark-link" id="show-all" type="button">View all flavours <span aria-hidden="true">↓</span></button><span>Browse the flavours currently available from the store.</span></div>
       </div>
     </section>
 
@@ -276,7 +263,7 @@
           <a class="button button-gold" href="#shop">Order now <span aria-hidden="true">↗</span></a>
           <a class="text-link light-link" href="#shop">Explore all flavours <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="finale-disclaimer">CONCEPT STOREFRONT · ORDERS PLACED HERE ARE LOCAL DEMO ORDERS ONLY</div>
+        <div class="finale-disclaimer">STORE-MANAGED ORDERS · TRACK ON WHATSAPP · NO ONLINE PAYMENTS</div>
       </div>
     </section>
   </main>
@@ -285,10 +272,10 @@
     <div class="footer-main">
       <a class="wordmark footer-wordmark" href="/" aria-label="SMAT Chicken home"><span class="wordmark-main">SMAT</span><span class="wordmark-sub">CHICKEN</span></a>
       <div class="footer-slogan">FIND YOUR<br><em>FLAVOUR.</em></div>
-      <div class="footer-about"><span class="tiny-label">A NOTE ON THIS BUILD</span><p>A marinated chicken storefront concept for SMAT Chicken. Replace concept photography and product details with approved assets and verified ingredients, allergens, pack sizes, prices, delivery coverage and store policies before launch.</p></div>
-      <div class="footer-links"><span class="tiny-label">EXPLORE</span><a href="#shop">Shop the range</a><a href="#marinate">Our process</a><a href="/account" data-route="/account">Orders & account</a><a href="/admin" data-route="/admin">Admin preview</a></div>
+      <div class="footer-about"><span class="tiny-label">ORDER WITH CONFIDENCE</span><p>Product details, pack sizes, prices, stock and delivery coverage are maintained by the store. No online payment is collected. Use your private tracking link to check order progress.</p></div>
+      <div class="footer-links"><span class="tiny-label">EXPLORE</span><a href="#shop">Shop the range</a><a href="#marinate">Our process</a><a href="/track" data-route="/track">Track an order</a><a href="/admin" data-route="/admin">Zaff Orders</a></div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> SMAT CHICKEN · CONCEPT STOREFRONT</span><span>DEMO PRICES · ₹ INR · NO LIVE PAYMENTS</span><a href="#origin">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> SMAT CHICKEN</span><span>NO ONLINE PAYMENTS</span><a href="#origin">Back to top ↑</a></div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
