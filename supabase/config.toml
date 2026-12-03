@@ -1,0 +1,13 @@
+project_id = "smat-chicken"
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.track-order]
+verify_jwt = false
+
+[functions.store-status]
+verify_jwt = false
+
+[functions.dispatch-whatsapp]
+verify_jwt = false

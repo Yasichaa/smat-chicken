@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Tiny static preview server with SPA fallback for the storefront demo."""
+"""Tiny static preview server with SPA fallback for the storefront."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, unquote
 from pathlib import Path
 import os
 
 ROOT = Path(__file__).resolve().parent
-ROUTES = {"/", "/cart", "/checkout", "/account", "/admin"}
+ROUTES = {"/", "/cart", "/checkout", "/account", "/track", "/admin"}
 
 
 class StorefrontHandler(SimpleHTTPRequestHandler):
@@ -26,7 +26,7 @@ class StorefrontHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 

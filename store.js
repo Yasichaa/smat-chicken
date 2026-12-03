@@ -1,11 +1,7 @@
 import { productById, variantFor } from './catalog.js';
 
 const CART_KEY = 'smat-demo-cart-v1';
-const ORDERS_KEY = 'smat-demo-orders-v1';
 const WISHLIST_KEY = 'smat-demo-wishlist-v1';
-const ADDRESS_KEY = 'smat-demo-address-v1';
-const DEMO_DELIVERY_FEE = 49;
-const FREE_DELIVERY_THRESHOLD = 999;
 
 function readJSON(key, fallback) {
   try {
@@ -36,7 +32,8 @@ function normalizeCart(items) {
   }));
 }
 
-let cart = normalizeCart(readJSON(CART_KEY, []));
+let cart = [];
+let cartHydrated = false;
 const subscribers = new Set();
 
 function notify() {
@@ -48,6 +45,12 @@ export function subscribeCart(callback) {
   subscribers.add(callback);
   callback(getCartLines());
   return () => subscribers.delete(callback);
+}
+
+export function hydrateCart() {
+  cart = normalizeCart(cartHydrated ? cart : readJSON(CART_KEY, []));
+  cartHydrated = true;
+  notify();
 }
 
 export function getCartLines() {
@@ -72,20 +75,19 @@ export function getSubtotal() {
 }
 
 export function getDeliveryFee(subtotal = getSubtotal()) {
-  if (subtotal <= 0 || subtotal >= FREE_DELIVERY_THRESHOLD) return 0;
-  return DEMO_DELIVERY_FEE;
+  return subtotal > 0 ? null : 0;
 }
 
 export function getTotals() {
   const subtotal = getSubtotal();
   const delivery = getDeliveryFee(subtotal);
-  return { subtotal, delivery, total: subtotal + delivery, freeDeliveryThreshold: FREE_DELIVERY_THRESHOLD };
+  return { subtotal, delivery, total: null, freeDeliveryThreshold: null };
 }
 
 export function addToCart(productId, variantId, quantity = 1) {
   const product = productById(productId);
   const variant = variantFor(product, variantId);
-  if (!product || !variant) return { ok: false, reason: 'That product is not available in this demo catalogue.' };
+  if (!product || !variant) return { ok: false, reason: 'That product is not currently available.' };
 
   const safeQuantity = Math.max(1, Math.min(99, Math.floor(Number(quantity) || 1)));
   const existing = cart.find((line) => line.productId === productId && line.variantId === variant.id);
@@ -118,22 +120,6 @@ export function clearCart() {
   notify();
 }
 
-export function getOrders() {
-  const orders = readJSON(ORDERS_KEY, []);
-  return Array.isArray(orders) ? orders : [];
-}
-
-export function getOrder(orderId) {
-  return getOrders().find((order) => order.id === orderId) || null;
-}
-
-export function saveDemoOrder(order) {
-  const orders = getOrders();
-  orders.unshift(order);
-  writeJSON(ORDERS_KEY, orders.slice(0, 40));
-  return order;
-}
-
 export function toggleWishlist(productId) {
   const product = productById(productId);
   if (!product) return { saved: false, items: getWishlist() };
@@ -148,16 +134,4 @@ export function toggleWishlist(productId) {
 export function getWishlist() {
   const items = readJSON(WISHLIST_KEY, []);
   return Array.isArray(items) ? items.filter((id) => typeof id === 'string') : [];
-}
-
-export function saveDemoAddress(address) {
-  writeJSON(ADDRESS_KEY, address);
-}
-
-export function getDemoAddress() {
-  return readJSON(ADDRESS_KEY, null);
-}
-
-export function getDemoDeliveryRules() {
-  return { fee: DEMO_DELIVERY_FEE, threshold: FREE_DELIVERY_THRESHOLD };
 }
