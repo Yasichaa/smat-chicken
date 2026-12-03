@@ -1,4 +1,4 @@
-import { products, productById, productBySlug, variantFor, formatINR, categoryImage } from './catalog.js';
+import { products, productById, productBySlug, variantFor, formatINR } from './catalog.js';
 import {
   subscribeCart, getCartLines, getCartCount, getTotals, addToCart, setCartQuantity,
   removeCartLine, clearCart, getOrders, getOrder, saveDemoOrder, toggleWishlist,
@@ -17,7 +17,7 @@ const toast = document.getElementById('toast');
 const mobileMenu = document.getElementById('mobile-menu');
 const menuTrigger = document.querySelector('.menu-trigger');
 let activeFilter = 'All';
-let expandedCatalogue = false;
+let expandedCatalogue = true;
 let previousFocus = null;
 let toastTimer = 0;
 let detailQuantity = 1;
@@ -59,8 +59,8 @@ function currentPrice(product) {
 function productCard(product) {
   const variant = product.variants[0];
   const saved = getWishlist().includes(product.id);
-  const label = product.category === 'Ready to cook' ? 'READY TO COOK' : product.category.toUpperCase();
-  const alt = `Concept ${product.category.toLowerCase()} food photograph used for ${product.name}; not an approved product image.`;
+  const label = `${product.category} flavour`;
+  const alt = `Concept food photograph used for ${product.name}; not an approved product image.`;
   return `
     <article class="product-card" data-category="${escapeHtml(product.category)}">
       <a class="product-visual" href="/products/${escapeHtml(product.slug)}" data-product-route="${escapeHtml(product.slug)}" aria-label="View ${escapeHtml(product.name)} details">
@@ -70,7 +70,7 @@ function productCard(product) {
       </a>
       <button class="product-save ${saved ? 'is-saved' : ''}" type="button" data-wishlist="${escapeHtml(product.id)}" aria-label="${saved ? 'Remove' : 'Save'} ${escapeHtml(product.name)} ${saved ? 'from' : 'to'} wishlist" aria-pressed="${saved}">${saved ? '♥' : '♡'}</button>
       <div class="product-info">
-        <div class="product-topline"><span>${escapeHtml(product.category)}</span><span>CONCEPT LISTING</span></div>
+        <div class="product-topline"><span>${escapeHtml(product.category)} flavour</span><span>MARINATED CHICKEN</span></div>
         <h3><a href="/products/${escapeHtml(product.slug)}" data-product-route="${escapeHtml(product.slug)}">${escapeHtml(product.name)}</a></h3>
         <p class="product-desc">${escapeHtml(product.description)}</p>
         <div class="product-bottom">
@@ -114,7 +114,7 @@ function renderCatalogue() {
   }
   grid.innerHTML = list.length
     ? list.map(productCard).join('')
-    : `<div class="catalogue-empty"><strong>Nothing on this shelf.</strong><p>Try another search or collection.</p></div>`;
+    : `<div class="catalogue-empty"><strong>No flavours found.</strong><p>Try another search or flavour.</p></div>`;
   if (showAllButton) {
     const shouldShow = activeFilter === 'All' && !queryActive;
     showAllButton.hidden = !shouldShow;
@@ -158,7 +158,7 @@ function dismissOverlay() {
   const path = cleanPath(location.pathname);
   if (path !== '/') {
     history.replaceState({}, '', '/');
-    document.title = 'SMAT Chicken — From Freezer to Fire';
+    document.title = 'SMAT Chicken — Find Your Flavour';
   }
   closeOverlayOnly();
 }
@@ -194,7 +194,7 @@ function openProduct(product, pushRoute = true) {
 function renderProductDetail(product) {
   const variant = variantFor(product, detailVariant);
   const images = [product.imagePosition, '50% 50%', '77% 50%'];
-  const label = product.category === 'Ready to cook' ? 'READY TO COOK' : product.category;
+  const label = `${product.category} flavour`;
   const galleryThumbs = images.map((position, index) => `
     <button type="button" class="detail-thumb ${index === 0 ? 'active' : ''}" data-gallery-crop="${escapeHtml(position)}" aria-label="View concept photo crop ${index + 1}" aria-pressed="${index === 0}">
       <img src="${escapeHtml(product.image)}" alt="" style="object-position:${escapeHtml(position)}">
@@ -400,7 +400,7 @@ function renderAdmin() {
 function renderRoute() {
   const path = cleanPath(location.pathname);
   if (path === '/') {
-    document.title = 'SMAT Chicken — From Freezer to Fire';
+    document.title = 'SMAT Chicken — Find Your Flavour';
     closeOverlayOnly();
     return;
   }
@@ -421,7 +421,7 @@ function renderRoute() {
   if (path === '/account') { document.title = 'Guest account | SMAT Chicken'; renderAccount(false); return; }
   if (path === '/admin') { document.title = 'Admin preview | SMAT Chicken'; renderAdmin(); return; }
   if (path.startsWith('/orders/')) { document.title = 'Order tracking | SMAT Chicken'; renderOrder(getOrder(path.slice('/orders/'.length))); return; }
-  document.title = 'SMAT Chicken — From Freezer to Fire';
+  document.title = 'SMAT Chicken — Find Your Flavour';
   closeOverlayOnly();
 }
 
@@ -583,12 +583,6 @@ function initEvents() {
       const result = toggleWishlist(wishlistButton.dataset.wishlist);
       renderCatalogue();
       showToast(result.saved ? 'Saved to your demo wishlist.' : 'Removed from your demo wishlist.');
-      return;
-    }
-    const featureOrder = event.target.closest('.order-alfaham');
-    if (featureOrder) {
-      const product = productById(featureOrder.dataset.product || 'full-alfaham');
-      if (product) openProduct(product, true);
       return;
     }
     const clear = event.target.closest('[data-clear-cart]');
